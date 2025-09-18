@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>@xo0i — minimalist futuristic portfolio</title>
+<link rel="icon" href="data:," />
+<style>
+  :root{
+    --bg:#05060a;
+    --glass: rgba(255,255,255,0.04);
+    --glass-2: rgba(255,255,255,0.02);
+    --muted: rgba(255,255,255,0.65);
+    --accent: #9be7ff;
+    --max-w: 1200px;
+    --radius: 18px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color-scheme: dark;
+  }
+
+  html,body{height:100%;}
+  body{
+    margin:0;
+    background: radial-gradient(1200px 600px at 10% 10%, rgba(13,29,41,0.6), transparent),
+                linear-gradient(180deg,#061018 0%, #030309 100%), 
+                var(--bg);
+    color: #eaf6ff;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x: hidden;
+    line-height:1.4;
+  }
+
+  /* layout */
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:28px;box-sizing:border-box;}
+  header.sticky{
+    position:fixed;left:0;right:0;top:18px;z-index:60;padding:0 24px;
+  }
+  .nav{
+    max-width:var(--max-w);margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px;padding:12px;border-radius:14px;
+    backdrop-filter: blur(10px);
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    border:1px solid rgba(255,255,255,0.05);
+    box-shadow: 0 6px 30px rgba(2,6,10,0.6);
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    font-weight:800;font-size:15px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+    border:1px solid rgba(255,255,255,0.06);
+  }
+  nav .links{display:flex;gap:18px;align-items:center;font-size:14px;opacity:.85}
+  nav .links a{color:var(--muted);text-decoration:none}
+  nav .links a:hover{opacity:1;transform:translateY(-1px)}
+
+  /* hero */
+  .hero{min-height:72vh;display:grid;grid-template-columns:1fr;align-items:center;padding:64px 0;gap:28px;position:relative;}
+  @media(min-width:980px){ .hero{grid-template-columns:1fr 560px} }
+
+  .hero-left h1{font-size:42px;margin:0;letter-spacing:-1px}
+  @media(min-width:980px){ .hero-left h1{font-size:62px} }
+  .tag{margin-top:8px;color:var(--muted);font-weight:500}
+  .cta-row{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    padding:10px 16px;border-radius:12px;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(6px); background: rgba(255,255,255,0.02); cursor:pointer;transition: transform .18s ease, box-shadow .18s;
+  }
+  .btn:hover{transform:translateY(-3px); box-shadow:0 8px 30px rgba(11,20,28,0.4)}
+
+  /* glass panel for 3D */
+  .glass-card{
+    border-radius:var(--radius);overflow:hidden;position:relative;
+    min-height:360px;border:1px solid rgba(255,255,255,0.06);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 40px rgba(2,6,10,0.7);
+  }
+  .canvas-wrap{width:100%;height:100%;min-height:360px;position:relative}
+
+  /* parallax decorative blobs */
+  .blob{
+    position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;mix-blend-mode:screen;pointer-events:none;
+  }
+  .blob.one{width:560px;height:560px;left:-160px;top:-120px;background:linear-gradient(135deg,#08202d,#153850)}
+  .blob.two{width:460px;height:460px;right:-160px;bottom:-120px;background:linear-gradient(135deg,#11202f,#183249)}
+
+  /* sections */
+  section{padding:64px 0}
+  .section-title{font-size:20px;margin-bottom:18px;font-weight:700}
+  .grid{display:grid;gap:18px}
+  .projects{grid-template-columns:1fr; }
+  @media(min-width:720px){ .projects{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:1100px){ .projects{grid-template-columns:repeat(3,1fr)} }
+
+  .card{
+    border-radius:14px;padding:18px;background:linear-gradient(180deg,var(--glass-2), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.05);backdrop-filter: blur(8px);transition: transform .22s ease, box-shadow .22s;
+    cursor:pointer;
+  }
+  .card:hover{transform:translateY(-8px); box-shadow:0 18px 40px rgba(2,8,16,0.6)}
+  .thumb{height:160px;border-radius:10px;background:linear-gradient(135deg,#06202b,#123045); display:grid;place-items:center;color:rgba(255,255,255,0.6)}
+
+  /* contact */
+  .contact-grid{display:grid;gap:18px}
+  @media(min-width:900px){ .contact-grid{grid-template-columns:1fr 1fr} }
+  .input,textarea{width:100%;padding:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+  textarea{min-height:120px;resize:vertical}
+
+  footer{padding:44px 0;color:rgba(255,255,255,0.45);text-align:center;font-size:13px}
+
+  /* fade-in utility */
+  .fade{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.9,.2,1), transform .7s cubic-bezier(.2,.9,.2,1)}
+  .fade.in{opacity:1;transform:none}
+
+  /* tiny micro-interactions */
+  a.taglink{color:var(--accent);text-decoration:none;border-bottom:1px dashed rgba(155,231,255,0.14);padding-bottom:2px}
+  .small-pill{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.015)}
+  .cursor-dot{width:10px;height:10px;border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;opacity:0.85;background:linear-gradient(90deg,#9be7ff,#7dd3fc);box-shadow:0 6px 20px rgba(11,20,28,0.5)}
+</style>
+</head>
+<body>
+  <div class="blob one" aria-hidden="true"></div>
+  <div class="blob two" aria-hidden="true"></div>
+
+  <header class="sticky">
+    <div class="nav" role="navigation">
+      <div class="brand">
+        <div class="logo">@xo0i</div>
+        <div style="display:flex;flex-direction:column;line-height:1;">
+          <div style="font-weight:700">carpe diem</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">minimalist • futuristic</div>
+        </div>
+      </div>
+
+      <div class="links" aria-hidden>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="padding-top:110px">
+    <div class="wrap hero">
+      <div class="hero-left">
+        <h1 class="fade" style="--delay:.05s">@xo0i</h1>
+        <p class="tag fade" style="--delay:.12s">carpe diem — i craft clean, futuristic digital experiences. minimal lines, deep space, glass that breathes.</p>
+
+        <div class="cta-row fade" style="--delay:.2s">
+          <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">See projects →</button>
+          <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})" style="background:linear-gradient(90deg, rgba(155,231,255,0.06), rgba(182,224,255,0.04));">Let's collab</button>
+        </div>
+
+        <div style="margin-top:20px" class="fade" data-delay=".3s">
+          <div class="small-pill">UI / UX</div>
+          <span style="width:10px;display:inline-block"></span>
+          <div class="small-pill">3D Interfaces</div>
+          <span style="width:10px;display:inline-block"></span>
+          <div class="small-pill">Motion</div>
+        </div>
+      </div>
+
+      <div class="glass-card fade" style="--delay:.08s">
+        <div class="canvas-wrap" id="canvas-wrap" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-title fade">About me</div>
+        <div class="grid" style="grid-template-columns:1fr;gap:18px">
+          <div class="card fade" style="--delay:.06s">
+            <p style="margin:0;color:var(--muted)">I design premium interfaces with a focus on clarity and motion. i love tiny details — the breath of a button, the whisper of a transition. i build fast, responsive experiences that feel like small acts of magic.</p>
+          </div>
+
+          <div class="card fade" style="--delay:.12s">
+            <h4 style="margin:0 0 8px 0">Philosophy</h4>
+            <p style="margin:0;color:var(--muted)">Less noise, more meaning. restrained palettes, tactile micro-interactions, and layouts that give content room to breathe.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-title fade">Selected projects</div>
+
+        <div class="projects" style="margin-top:12px">
+          <div class="card fade" onclick="openProject(1)" style="--delay:.06s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 1</h4>
+            <p style="margin:0;color:var(--muted)">Clean dashboard UI with micro-interactions.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">React</span><span class="small-pill">Design</span></div>
+          </div>
+
+          <div class="card fade" onclick="openProject(2)" style="--delay:.09s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 2</h4>
+            <p style="margin:0;color:var(--muted)">3D model showcase with responsive interactions.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">Three.js</span><span class="small-pill">Motion</span></div>
+          </div>
+
+          <div class="card fade" onclick="openProject(3)" style="--delay:.12s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 3</h4>
+            <p style="margin:0;color:var(--muted)">Landing page with liquid glass and smooth parallax.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">HTML</span><span class="small-pill">CSS</span></div>
+          </div>
+
+          <div class="card fade" onclick="openProject(4)" style="--delay:.15s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 4</h4>
+            <p style="margin:0;color:var(--muted)">Mobile-first UI kit; accessible and fast.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">Figma</span><span class="small-pill">Design</span></div>
+          </div>
+
+          <div class="card fade" onclick="openProject(5)" style="--delay:.18s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 5</h4>
+            <p style="margin:0;color:var(--muted)">Experimental micro-animations system.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">Motion</span><span class="small-pill">JS</span></div>
+          </div>
+
+          <div class="card fade" onclick="openProject(6)" style="--delay:.21s">
+            <div class="thumb">Project thumbnail</div>
+            <h4 style="margin:12px 0 6px 0">Project 6</h4>
+            <p style="margin:0;color:var(--muted)">Portfolio architecture + static generation.</p>
+            <div style="margin-top:10px;display:flex;gap:8px"><span class="small-pill">SSG</span><span class="small-pill">Performance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-title fade">Contact</div>
+        <div class="contact-grid" style="margin-top:12px">
+          <div class="card fade" style="--delay:.07s">
+            <h3 style="margin:0 0 8px 0">Get in touch</h3>
+            <p style="margin:0;color:var(--muted)">Short and sweet replies only. email: <a class="taglink" href="mailto:hi@xo0i.dev">hi@xo0i.dev</a></p>
+            <div style="margin-top:14px;display:flex;gap:10px">
+              <a class="taglink" href="#" onclick="alert('link placeholder')">Twitter</a>
+              <a class="taglink" href="#" onclick="alert('link placeholder')">Dribbble</a>
+              <a class="taglink" href="#" onclick="alert('link placeholder')">GitHub</a>
+            </div>
+          </div>
+
+          <form class="card fade" onsubmit="event.preventDefault(); alert('message sent — hook up your backend');" style="--delay:.12s">
+            <label style="font-size:13px;color:var(--muted)">Your name</label>
+            <input class="input" placeholder="Samvrit" required />
+
+            <label style="font-size:13px;color:var(--muted);margin-top:8px">Email</label>
+            <input class="input" type="email" placeholder="you@email.com" required />
+
+            <label style="font-size:13px;color:var(--muted);margin-top:8px">Message</label>
+            <textarea placeholder="Hey, I want to..." required></textarea>
+
+            <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+              <button class="btn" type="submit">Send</button>
+              <div style="color:var(--muted);font-size:12px">Or email: <a class="taglink" href="mailto:hi@xo0i.dev">hi@xo0i.dev</a></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> @xo0i — made with motion, glass & care.
+    </footer>
+  </main>
+
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <!-- three.js module -->
+  <script type="module">
+    // --- essentials: three.js + controls via ESM CDN ---
+    import * as THREE from 'https://unpkg.com/three@0.152.2/build/three.module.js';
+    import { OrbitControls } from 'https://unpkg.com/three@0.152.2/examples/jsm/controls/OrbitControls.js';
+    // small helpful polyfill for resize observer behavior (optional)
+    // ---- Scene setup ----
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(wrap.clientWidth, wrap.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    wrap.appendChild(renderer.domElement);
+
+    const camera = new THREE.PerspectiveCamera(50, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+    camera.position.set(0, 0, 4.6);
+
+    // lights
+    const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambient);
+    const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+    dir.position.set(5, 5, 5);
+    scene.add(dir);
+    const rim = new THREE.DirectionalLight(0xa0f0ff, 0.4);
+    rim.position.set(-5, -3, 4);
+    scene.add(rim);
+
+    // environment-ish: subtle hemisphere
+    const hemi = new THREE.HemisphereLight(0x88bcd1, 0x081018, 0.12);
+    scene.add(hemi);
+
+    // object: dodecahedron with glossy, slightly translucent material
+    const geo = new THREE.DodecahedronGeometry(1.2, 0);
+    const mat = new THREE.MeshPhysicalMaterial({
+      color: 0xbfeaff,
+      metalness: 0.9,
+      roughness: 0.14,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.05,
+      transmission: 0.18,
+      transparent: true,
+      opacity: 0.98,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.castShadow = true;
+    mesh.receiveShadow = false;
+    scene.add(mesh);
+
+    // soft surrounding: thin semi-transparent shell (liquid aura)
+    const auraGeo = new THREE.IcosahedronGeometry(1.7, 1);
+    const auraMat = new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.035 });
+    const aura = new THREE.Mesh(auraGeo, auraMat);
+    scene.add(aura);
+
+    // controls (disabled rotate but used for damping style)
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enablePan = false; controls.enableZoom = false; controls.enableRotate = false;
+
+    // handle sizes
+    function resize() {
+      const w = wrap.clientWidth, h = wrap.clientHeight;
+      renderer.setSize(w, h);
+      camera.aspect = w/h;
+      camera.updateProjectionMatrix();
+    }
+    new ResizeObserver(resize).observe(wrap);
+
+    // mouse interaction
+    let mouse = { x: 0, y: 0 };
+    window.addEventListener('mousemove', (e) => {
+      const rX = (e.clientX / window.innerWidth) * 2 - 1;
+      const rY = (e.clientY / window.innerHeight) * 2 - 1;
+      mouse.x = rX; mouse.y = rY;
+      // small parallax for camera
+      camera.position.x += (rX * 0.8 - camera.position.x) * 0.06;
+      camera.position.y += (-rY * 0.4 - camera.position.y) * 0.06;
+      camera.lookAt(0,0,0);
+      // cursor dot
+      const dot = document.getElementById('cursorDot');
+      dot.style.left = e.clientX + 'px';
+      dot.style.top = e.clientY + 'px';
+    });
+
+    // reduce animation on mobile - optional performance
+    const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+
+    // scroll influence
+    let scrollY = 0;
+    window.addEventListener('scroll', () => {
+      scrollY = window.scrollY || window.pageYOffset;
+    }, { passive: true });
+
+    // subtle animation loop
+    let last = performance.now();
+    function animate(now) {
+      const dt = (now - last) / 1000;
+      last = now;
+
+      // idle rotations + mouse follow
+      const t = now * 0.0006;
+      mesh.rotation.x += (Math.sin(t*0.6) * 0.002 + mouse.y * 0.08 - mesh.rotation.x) * 0.06;
+      mesh.rotation.y += (Math.cos(t*0.8) * 0.002 + mouse.x * 0.14 - mesh.rotation.y) * 0.06;
+      mesh.rotation.z = Math.sin(t*0.3) * 0.06;
+
+      // subtle bobbing with scroll
+      const scrollFactor = Math.max(0, Math.min(1, scrollY / (window.innerHeight * 0.8)));
+      mesh.position.y = -0.4 * scrollFactor;
+      aura.rotation.y += 0.004 + dt * 0.02;
+
+      // aura pulse
+      aura.scale.x = aura.scale.y = aura.scale.z = 1 + Math.sin(now * 0.0012) * 0.02;
+
+      renderer.render(scene, camera);
+
+      // if mobile, reduce fps by skipping frames occasionally
+      if (isMobile) {
+        requestAnimationFrame(() => setTimeout(()=>requestAnimationFrame(animate), 20));
+      } else {
+        requestAnimationFrame(animate);
+      }
+    }
+    requestAnimationFrame(animate);
+
+    // expose small function to open project (placeholder)
+    window.openProject = (i) => alert('Open project ' + i + ' — replace with real link or modal.');
+
+    // set copyright year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Fade-in on scroll using IntersectionObserver
+    const fades = document.querySelectorAll('.fade');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const del = parseFloat(getComputedStyle(e.target).getPropertyValue('--delay') || 0);
+          setTimeout(()=>e.target.classList.add('in'), Math.round(del*1000));
+          io.unobserve(e.target);
+        }
+      })
+    }, {threshold: 0.06});
+    fades.forEach(el => io.observe(el));
+
+    // accessibility: prefer-reduced-motion
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (media.matches) {
+      renderer.setAnimationLoop(null);
+      document.getElementById('cursorDot').style.display = 'none';
+    }
+
+    // fallback: if 3D fails, show a simple SVG
+    renderer.domElement.addEventListener('webglcontextlost', () => {
+      renderer.forceContextLoss();
+      wrap.innerHTML = '<div style=\"display:grid;place-items:center;height:100%;color:var(--muted)\">3D failed to load — try another browser</div>';
+    });
+  </script>
+
+  <script>
+    // small cursor hide/show (micro-interaction)
+    const dot = document.getElementById('cursorDot');
+    document.addEventListener('mouseenter', ()=>dot.style.opacity=1);
+    document.addEventListener('mouseleave', ()=>dot.style.opacity=0);
+
+    // very light parallax for blobs
+    window.addEventListener('scroll', () => {
+      const s = window.scrollY / 6;
+      document.querySelector('.blob.one').style.transform = `translateY(${s}px)`;
+      document.querySelector('.blob.two').style.transform = `translateY(${s * -0.6}px)`;
+    }, {passive:true});
+  </script>
+</body>
+</html>
